@@ -18,19 +18,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
 
       - name: Build and unit tests
-        run: mvn -B verify
+        run: mvn -B -T 1.5C verify -Daether.dependencyCollector.impl=bf
 
       - name: Javadoc generation
-        run: mvn -B verify -Pattach-javadoc -DskipTests
+        run: mvn -B -T 1.5C verify -Pattach-javadoc -DskipTests
 
       - name: Integration tests
-        run: mvn -B verify -Pintegration-tests -Dsurefire.skip
+        run: mvn -B -T 1.5C verify -Pintegration-tests -Dsurefire.skip
 
       - name: Upload test diagnostics
         if: failure()
